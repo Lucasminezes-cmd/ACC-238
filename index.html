@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="APM Terapia - Andrea Maron. Práticas integrativas e complementares em saúde humana em Moema, São Paulo.">
+  <meta name="keywords" content="terapia integrativa, práticas complementares, saúde humana, Moema, São Paulo, Andrea Maron">
+  <meta name="author" content="APM TERAPIA LTDA">
+  <meta name="geo.region" content="BR-SP">
+  <meta name="geo.placename" content="São Paulo">
+  <title>APM Terapia – Andrea Maron | Moema/SP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%234e6e54'/><text y='.92em' font-size='44' font-family='serif' font-style='italic' font-weight='600' fill='%23e8d4a8' x='14'>AM</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --sage: #4e6e54;
+      --sage-dark: #344a39;
+      --sage-deep: #1f2d23;
+      --sage-light: #769680;
+      --terracotta: #c8775a;
+      --terracotta-dark: #9e5a40;
+      --terracotta-light: #e29782;
+      --gold-soft: #b89a6a;
+      --gold-light: #d4b87e;
+      --cream: #f5ecd9;
+      --cream-2: #e8d4a8;
+      --cream-bg: #faf5e8;
+      --paper: #f8efe0;
+      --white: #ffffff;
+      --ink: #2a261c;
+      --ink-soft: #5a4f3e;
+      --grey: #8a7e6a;
+      --line: rgba(78,110,84,0.18);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-script: 'Caveat', cursive;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--cream-bg); color: var(--ink); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 4px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 4vw; height: 80px;
+      background: rgba(250,245,232,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-logo-badge {
+      width: 48px; height: 48px;
+      background: var(--sage); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 20px; color: var(--cream-2); font-weight: 600; font-style: italic;
+    }
+    .nav-logo-text { font-family: var(--font-display); font-size: 1.5rem; color: var(--sage-dark); font-weight: 600; letter-spacing: -0.3px; }
+    .nav-logo-text span { color: var(--terracotta-dark); font-style: italic; font-weight: 500; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+      color: var(--ink-soft); text-decoration: none; letter-spacing: 0.3px;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta {
+      color: var(--cream) !important; background: var(--sage);
+      padding: 0.55rem 1.4rem; border-radius: 30px;
+      font-weight: 600 !important;
+      transition: background 0.25s !important;
+    }
+    .nav-cta:hover { background: var(--sage-dark) !important; color: var(--cream) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; }
+    .nav-hamburger span { display: block; width: 26px; height: 2px; background: var(--sage); transition: all 0.3s; }
+
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 130px 4vw 80px;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(200,119,90,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, var(--paper) 0%, transparent 55%),
+        var(--cream-bg);
+    }
+    .hero-circles {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      width: 380px; height: 380px;
+      pointer-events: none; opacity: 0.18;
+    }
+    .hero-circles::before, .hero-circles::after {
+      content: ''; position: absolute; border-radius: 50%;
+    }
+    .hero-circles::before {
+      top: 0; left: 0; width: 280px; height: 280px;
+      background: radial-gradient(circle at 30% 30%, var(--sage-light), var(--sage));
+    }
+    .hero-circles::after {
+      bottom: 20px; right: 30px; width: 200px; height: 200px;
+      background: radial-gradient(circle at 30% 30%, var(--terracotta-light), var(--terracotta));
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-script {
+      font-family: var(--font-script); font-size: 2rem; color: var(--terracotta-dark);
+      line-height: 1; margin-bottom: 0.5rem; font-weight: 600; transform: rotate(-3deg); display: inline-block;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); border: 1px solid var(--sage);
+      padding: 0.5rem 1.2rem; border-radius: 30px;
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
+      color: var(--sage); letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    .hero-tag::before { content: '🌿'; font-size: 1rem; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.4vw, 5.2rem);
+      line-height: 1.05; letter-spacing: -1.5px; font-weight: 600;
+      color: var(--sage-deep); margin-bottom: 1.5rem;
+    }
+    .hero h1 .accent { color: var(--terracotta-dark); font-style: italic; font-weight: 500; display: inline-block; }
+    .hero h1 .line { display: block; }
+    .hero-desc {
+      font-size: 1.1rem; line-height: 1.75;
+      color: var(--ink-soft); max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage); color: var(--cream);
+      font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.5px; text-decoration: none;
+      padding: 1rem 2.2rem; border: none; cursor: pointer; border-radius: 30px;
+      transition: background 0.25s, transform 0.2s;
+      box-shadow: 0 6px 20px rgba(78,110,84,0.28);
+    }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-3px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--terracotta-dark); color: var(--terracotta-dark); background: transparent;
+      font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.5px; text-decoration: none;
+      padding: 0.9rem 2.2rem; border-radius: 30px; transition: all 0.25s;
+    }
+    .btn-secondary:hover { background: var(--terracotta-dark); color: var(--cream); }
+    .hero-stats {
+      margin-top: 4.5rem; display: flex; gap: 4rem; flex-wrap: wrap;
+      padding-top: 2rem; border-top: 1px solid var(--line);
+    }
+    .stat-num { font-family: var(--font-display); font-size: 3rem; color: var(--sage); line-height: 1; font-weight: 700; font-style: italic; }
+    .stat-label { font-family: var(--font-body); font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 1.2px; text-transform: uppercase; margin-top: 6px; font-weight: 500; }
+
+    section { position: relative; z-index: 1; }
+    .section-inner { max-width: 1240px; margin: 0 auto; padding: 0 4vw; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage);
+      margin-bottom: 0.8rem;
+    }
+    .section-kicker::before { content: ''; display: block; width: 32px; height: 2px; background: var(--gold-soft); }
+    .section-script {
+      font-family: var(--font-script); font-size: 1.8rem; color: var(--terracotta-dark);
+      line-height: 1; margin-bottom: 0.3rem; font-weight: 600; transform: rotate(-2deg); display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      letter-spacing: -1px; line-height: 1.1; font-weight: 600;
+      color: var(--sage-deep); margin-bottom: 1.3rem;
+    }
+    .section-title em { color: var(--terracotta-dark); font-style: italic; font-weight: 500; }
+    .section-desc { font-size: 1.05rem; line-height: 1.75; color: var(--ink-soft); max-width: 580px; }
+
+    #sobre { padding: 110px 0; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-visual-box {
+      background: var(--paper); padding: 3rem 2.6rem;
+      position: relative;
+      border-radius: 20px;
+    }
+    .about-visual-box::before {
+      content: ''; position: absolute; top: -16px; left: -16px;
+      width: 60%; height: 60%; z-index: -1;
+      border: 2px solid var(--sage); border-radius: 20px;
+    }
+    .about-icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; position: relative; z-index: 1; }
+    .about-icon-item {
+      background: var(--white); padding: 1.4rem 1.2rem; border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(78,110,84,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .about-icon-item:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(78,110,84,0.16); }
+    .about-icon-item .icon { font-size: 1.9rem; display: block; margin-bottom: 0.5rem; }
+    .about-icon-item h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--sage-dark); }
+    .about-icon-item p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.5; margin-top: 0.3rem; }
+    .about-text p { font-size: 1rem; line-height: 1.8; color: var(--ink-soft); margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--sage); font-weight: 700; }
+    .cnpj-badge {
+      margin-top: 1.8rem; display: inline-flex; align-items: center; gap: 12px;
+      background: var(--paper); border-left: 3px solid var(--sage);
+      padding: 0.85rem 1.4rem; border-radius: 0 8px 8px 0;
+    }
+    .cnpj-badge span { font-size: 0.78rem; color: var(--sage-dark); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+    .cnpj-badge strong { font-size: 0.95rem; color: var(--sage-dark); font-weight: 700; }
+
+    #servicos { padding: 110px 0; background: var(--cream-bg); }
+    .services-header { margin-bottom: 4rem; text-align: center; }
+    .services-header .section-desc { margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .service-card {
+      background: var(--white); padding: 2.4rem 2rem;
+      transition: all 0.35s; border-radius: 18px;
+      position: relative; box-shadow: 0 2px 10px rgba(78,110,84,0.06);
+      text-align: center;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(78,110,84,0.14); }
+    .service-number { font-family: var(--font-script); font-size: 1.2rem; color: var(--terracotta-dark); margin-bottom: 0.5rem; font-weight: 600; }
+    .service-icon { font-size: 2.6rem; margin-bottom: 1rem; display: block; }
+    .service-card h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--sage-dark); margin-bottom: 0.7rem; font-weight: 700; }
+    .service-card p { font-size: 0.93rem; color: var(--ink-soft); line-height: 1.65; }
+
+    #depoimentos { padding: 110px 0; background: linear-gradient(180deg, var(--white) 0%, var(--paper) 100%); }
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .testimonial-card {
+      background: var(--white); padding: 2.4rem 2rem;
+      position: relative; border-radius: 18px; transition: all 0.3s;
+      box-shadow: 0 2px 10px rgba(78,110,84,0.06);
+    }
+    .testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(78,110,84,0.14); }
+    .testimonial-card::before {
+      content: '\201C'; font-family: var(--font-display); font-size: 5rem; line-height: 1;
+      color: var(--sage); opacity: 0.35; position: absolute; top: 0.5rem; left: 1.5rem; font-weight: 700;
+    }
+    .testimonial-text { font-size: 1rem; line-height: 1.75; color: var(--ink-soft); margin-top: 1.5rem; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.9rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--sage); color: var(--cream-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
+    }
+    .author-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--sage-dark); font-weight: 700; }
+    .author-role { font-size: 0.82rem; color: var(--grey); }
+    .stars { color: var(--gold-soft); font-size: 0.88rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+
+    #contato { padding: 110px 0 0; background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.6rem; }
+    .contact-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--sage); color: var(--cream); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+    }
+    .contact-item h4 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; color: var(--sage-dark); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .contact-item p, .contact-item a { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.6; text-decoration: none; }
+    .contact-item a:hover { color: var(--sage); }
+    .contact-form-block { background: var(--cream-bg); padding: 2.6rem 2.4rem; border-radius: 18px; }
+    .contact-form-block h3 { font-family: var(--font-display); font-size: 1.8rem; color: var(--sage-dark); margin-bottom: 1.5rem; font-weight: 700; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-family: var(--font-body); font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; background: var(--white); border: 1px solid var(--line);
+      color: var(--ink); font-family: var(--font-body); font-size: 0.95rem;
+      padding: 0.85rem 1rem; outline: none; transition: border-color 0.3s; border-radius: 10px;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--sage); }
+    .form-submit {
+      width: 100%; padding: 1.05rem; background: var(--sage); color: var(--cream); border: none;
+      font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+      cursor: pointer; border-radius: 30px;
+      transition: background 0.25s, transform 0.2s; margin-top: 0.5rem;
+      box-shadow: 0 6px 20px rgba(78,110,84,0.28);
+    }
+    .form-submit:hover { background: var(--sage-dark); transform: translateY(-2px); }
+    .form-success {
+      display: none; background: rgba(78,110,84,0.12); border: 1px solid var(--sage);
+      padding: 1rem; color: var(--sage-dark); font-size: 0.9rem; text-align: center; margin-top: 1rem; border-radius: 10px;
+    }
+
+    .map-stripe {
+      background: var(--terracotta-dark); color: var(--cream);
+      padding: 1.6rem 4vw; display: flex; align-items: center; justify-content: center; gap: 2rem;
+      flex-wrap: wrap; margin-top: 4rem;
+    }
+    .map-stripe p { font-family: var(--font-body); font-size: 0.92rem; }
+    .map-stripe strong { color: var(--cream-2); }
+    .map-link { font-family: var(--font-body); font-size: 0.86rem; font-weight: 600; color: var(--cream-2); text-decoration: none; letter-spacing: 0.5px; border-bottom: 1px solid var(--cream-2); padding-bottom: 1px; }
+    .map-link:hover { color: var(--cream); border-color: var(--cream); }
+
+    footer { background: var(--sage-deep); padding: 70px 4vw 40px; color: rgba(245,236,217,0.7); border-top: 4px solid var(--gold-soft); }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(245,236,217,0.12); }
+    .footer-brand h2 { font-family: var(--font-display); font-size: 2.2rem; color: var(--cream); margin-bottom: 0.8rem; font-weight: 700; }
+    .footer-brand h2 span { color: var(--terracotta-light); font-style: italic; font-weight: 500; }
+    .footer-brand p { font-size: 0.95rem; color: rgba(245,236,217,0.7); line-height: 1.7; max-width: 340px; margin-bottom: 1.4rem; }
+    .footer-official { background: rgba(184,154,106,0.10); border-left: 3px solid var(--gold-soft); padding: 1rem 1.2rem; border-radius: 0 10px 10px 0; }
+    .footer-official-title { font-family: var(--font-body); font-size: 0.7rem; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 0.6rem; }
+    .footer-official p { font-size: 0.84rem; color: rgba(245,236,217,0.75); line-height: 1.7; }
+    .footer-official strong { color: var(--cream); font-weight: 600; }
+    .footer-col h4 { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-light); margin-bottom: 1.2rem; font-weight: 600; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { font-size: 0.92rem; color: rgba(245,236,217,0.6); text-decoration: none; transition: color 0.25s; }
+    .footer-col ul a:hover { color: var(--gold-light); }
+    .footer-bottom { padding-top: 2rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-legal p { font-size: 0.78rem; color: rgba(245,236,217,0.45); line-height: 1.7; }
+    .footer-legal strong { color: rgba(245,236,217,0.75); font-weight: 500; }
+    .footer-policy-links { display: flex; gap: 1.5rem; }
+    .footer-policy-links a { font-size: 0.78rem; color: rgba(245,236,217,0.45); text-decoration: none; }
+    .footer-policy-links a:hover { color: var(--gold-light); }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9000;
+      background: rgba(31,45,35,0.85); backdrop-filter: blur(6px);
+      overflow-y: auto; padding: 4vh 4vw;
+    }
+    .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+    .modal-box {
+      background: var(--white); border-top: 4px solid var(--sage);
+      max-width: 820px; width: 100%; padding: 3rem;
+      position: relative; margin: auto; border-radius: 14px;
+    }
+    .modal-close { position: absolute; top: 1.2rem; right: 1.5rem; background: none; border: none; color: var(--ink-soft); font-size: 1.5rem; cursor: pointer; }
+    .modal-close:hover { color: var(--sage); }
+    .modal-box h2 { font-family: var(--font-display); font-size: 2.1rem; color: var(--sage-dark); margin-bottom: 0.5rem; font-weight: 700; }
+    .modal-box .modal-updated { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 1.5rem; font-style: italic; }
+    .modal-box h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--terracotta-dark); margin: 1.6rem 0 0.6rem; font-weight: 700; }
+    .modal-box p, .modal-box li { font-size: 0.95rem; line-height: 1.75; color: var(--ink-soft); }
+    .modal-box ul { padding-left: 1.4rem; margin-top: 0.4rem; }
+    .modal-box ul li { margin-bottom: 0.3rem; }
+    .modal-box .modal-company-data { background: var(--paper); border-left: 3px solid var(--sage); padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+    .modal-box .modal-company-data p { font-size: 0.9rem; color: var(--sage-dark); }
+    hr.modal-divider { border: none; border-top: 1px solid var(--line); margin: 2.2rem 0; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; background: var(--cream-bg); padding: 1.5rem 4vw; gap: 1.2rem; border-bottom: 1px solid var(--line); }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) { .services-grid { grid-template-columns: 1fr; } .hero-stats { gap: 2rem; } }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-badge">AM</div>
+    <div class="nav-logo-text">APM <span>Terapia</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Práticas</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="hero">
+  <div class="hero-circles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Moema · São Paulo/SP</div>
+    <div class="hero-script">cuidar de si é uma escolha</div>
+    <h1>
+      <span class="line">Práticas</span>
+      <span class="accent">integrativas</span>
+      <span class="line">em saúde.</span>
+    </h1>
+    <p class="hero-desc">Atividades de práticas integrativas e complementares em saúde humana, com proposta terapêutica personalizada. Atendimento acolhedor em Moema, São Paulo.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">🌿 Agendar Sessão</a>
+      <a href="#servicos" class="btn-secondary">Nossas Práticas</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">2022</div><div class="stat-label">Atendendo desde</div></div>
+      <div class="stat-item"><div class="stat-num">1:1</div><div class="stat-label">Atendimento personalizado</div></div>
+      <div class="stat-item"><div class="stat-num">SP</div><div class="stat-label">Moema — São Paulo</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-visual-box">
+          <div class="about-icon-grid">
+            <div class="about-icon-item"><span class="icon">🌿</span><h4>Integrativa</h4><p>Práticas complementares</p></div>
+            <div class="about-icon-item"><span class="icon">🧘</span><h4>Terapêutica</h4><p>Atendimento 1:1</p></div>
+            <div class="about-icon-item"><span class="icon">🤲</span><h4>Cuidado</h4><p>Acolhedor e respeitoso</p></div>
+            <div class="about-icon-item"><span class="icon">📚</span><h4>Formação</h4><p>Treinamento profissional</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-kicker">Sobre</div>
+        <div class="section-script">um espaço de cuidado</div>
+        <h2 class="section-title">Terapia que <em>integra</em></h2>
+        <p>A <strong>APM Terapia</strong> é um espaço terapêutico em Moema, São Paulo, especializado em atividades de práticas integrativas e complementares em saúde humana (CNAE 86.90-9-01).</p>
+        <p>Sob condução de <strong>Andrea Maron</strong>, atendemos pessoas que buscam cuidado terapêutico personalizado, profissionais da área em formação e empresas em programas de bem-estar e desenvolvimento profissional.</p>
+        <p>Atendimento acolhedor, abordagem individualizada e compromisso com o cuidado integral. Situação cadastral <strong>ATIVA</strong> perante a Receita Federal desde 2022.</p>
+        <div class="cnpj-badge"><span>CNPJ:</span><strong>48.310.404/0001-08</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div class="section-kicker">Práticas</div>
+      <div class="section-script">o que oferecemos</div>
+      <h2 class="section-title">Nossas <em>práticas</em></h2>
+      <p class="section-desc">Práticas integrativas em saúde humana e formação profissional, com proposta acolhedora e personalizada.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-number">prática i.</div><span class="service-icon">🌿</span><h3>Práticas Integrativas</h3><p>Atividade principal (CNAE 86.90-9-01). Práticas integrativas e complementares em saúde humana, com atendimento individual.</p></div>
+      <div class="service-card reveal"><div class="service-number">prática ii.</div><span class="service-icon">🧘</span><h3>Sessões Personalizadas</h3><p>Atendimento terapêutico individual, com anamnese cuidadosa e proposta adequada à demanda de cada cliente.</p></div>
+      <div class="service-card reveal"><div class="service-number">prática iii.</div><span class="service-icon">🤲</span><h3>Cuidado Acolhedor</h3><p>Ambiente seguro e acolhedor, com escuta ativa e respeito ao processo individual de cada pessoa.</p></div>
+      <div class="service-card reveal"><div class="service-number">prática iv.</div><span class="service-icon">📚</span><h3>Treinamento Profissional</h3><p>Treinamento em desenvolvimento profissional e gerencial (CNAE 85.99-6-04), com formação para a área terapêutica.</p></div>
+      <div class="service-card reveal"><div class="service-number">prática v.</div><span class="service-icon">💆</span><h3>Bem-estar</h3><p>Sessões voltadas ao bem-estar, equilíbrio e cuidado integral com a saúde, em ambiente acolhedor.</p></div>
+      <div class="service-card reveal"><div class="service-number">prática vi.</div><span class="service-icon">🌸</span><h3>Acompanhamento</h3><p>Atendimento continuado com acompanhamento do processo terapêutico, respeitando o tempo de cada cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="section-inner">
+    <div class="testimonials-header reveal">
+      <div class="section-kicker">Clientes</div>
+      <div class="section-script">o que dizem</div>
+      <h2 class="section-title">O que dizem<br>nossos <em>clientes</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Atendimento extremamente acolhedor. Andrea conduz as sessões com muita atenção e cuidado. Saio renovada de cada encontro. Recomendo com tranquilidade.</p>
+        <div class="testimonial-author"><div class="author-avatar">P</div><div><div class="author-name">Patrícia C.</div><div class="author-role">Cliente — São Paulo/SP</div></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">O processo terapêutico aqui é diferenciado. Espaço aconchegante, escuta verdadeira e abordagem que respeita o tempo de cada um. Mudou meu olhar sobre saúde.</p>
+        <div class="testimonial-author"><div class="author-avatar">M</div><div><div class="author-name">Marcelo D.</div><div class="author-role">Cliente — Vila Mariana/SP</div></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Fiz formação com a Andrea e aprendi muito sobre práticas integrativas. Conteúdo bem estruturado e didática humana. Saí mais segura para atender meus próprios clientes.</p>
+        <div class="testimonial-author"><div class="author-avatar">B</div><div><div class="author-name">Bianca S.</div><div class="author-role">Terapeuta — Santo André/SP</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info-block reveal">
+        <div class="section-kicker">Agendar</div>
+        <div class="section-script">vamos conversar</div>
+        <h2 class="section-title">Agende sua<br>primeira <em>sessão</em></h2>
+        <p class="section-desc" style="margin-bottom:2.5rem">Entre em contato para conhecer melhor a abordagem, tirar dúvidas ou agendar sua primeira sessão. Atendimento individual personalizado.</p>
+
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Endereço</h4><p>R GAIVOTA, 615<br>APT 112 — MOEMA<br>SAO PAULO – SP<br>CEP: 04.522-031</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Telefone</h4><a href="tel:+551141183442">(11) 4118-3442</a></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div><h4>E-mail</h4><a href="mailto:ANDREAPMARON@GMAIL.COM">ANDREAPMARON@GMAIL.COM</a></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Horário de Atendimento</h4><p>Segunda a Sexta: 09h – 19h<br>Atendimento por agendamento</p></div></div>
+      </div>
+
+      <div class="contact-form-block reveal">
+        <h3>Envie sua mensagem</h3>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Nome *</label><input type="text" placeholder="Seu nome" required></div>
+            <div class="form-group"><label>Telefone *</label><input type="tel" placeholder="(11) 00000-0000" required></div>
+          </div>
+          <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+          <div class="form-group">
+            <label>Interesse</label>
+            <select>
+              <option value="">Selecione...</option>
+              <option>Sessão Individual</option>
+              <option>Práticas Integrativas</option>
+              <option>Formação / Treinamento</option>
+              <option>Programa Corporativo</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Mensagem *</label><textarea rows="5" placeholder="Conte um pouco sobre o que busca..." required></textarea></div>
+          <button type="submit" class="form-submit">🌿 Enviar Mensagem</button>
+          <div class="form-success" id="formSuccess">✓ Mensagem enviada! Retornaremos em breve.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-stripe">
+    <p>📍 <strong>R GAIVOTA, 615, APT 112 — MOEMA — SAO PAULO/SP — CEP 04.522-031</strong></p>
+    <a href="https://maps.google.com/?q=R+Gaivota+615+Moema+Sao+Paulo+SP" target="_blank" class="map-link">Ver no Maps →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>APM <span>Terapia</span></h2>
+        <p>Práticas integrativas e complementares em saúde humana. Atendimento terapêutico personalizado em Moema, São Paulo.</p>
+        <div class="footer-official">
+          <div class="footer-official-title">Dados Oficiais da Empresa</div>
+          <p><strong>APM TERAPIA LTDA</strong><br>
+          CNPJ: <strong>48.310.404/0001-08</strong><br>
+          R GAIVOTA, 615, APT 112<br>
+          MOEMA – SAO PAULO – SP<br>
+          CEP: 04.522-031<br>
+          Tel: (11) 4118-3442<br>
+          E-mail: ANDREAPMARON@GMAIL.COM</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Práticas</h4>
+        <ul>
+          <li><a href="#servicos">Integrativas</a></li>
+          <li><a href="#servicos">Sessões Individuais</a></li>
+          <li><a href="#servicos">Treinamento</a></li>
+          <li><a href="#servicos">Acompanhamento</a></li>
+          <li><a href="#servicos">Bem-estar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#depoimentos">Clientes</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="/privacy">Política de Privacidade</a></li>
+          <li><a href="#" onclick="openModal('terms')">Termos de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <p>© 2026 <strong>APM TERAPIA LTDA</strong> - Todos os direitos reservados.</p>
+        <p>CNPJ: <strong>48.310.404/0001-08</strong> · R GAIVOTA, 615, APT 112, MOEMA, SAO PAULO – SP, CEP: 04.522-031 · Tel: (11) 4118-3442</p>
+      </div>
+      <div class="footer-policy-links">
+        <a href="/privacy">Privacidade</a>
+        <a href="#" onclick="openModal('terms')">Termos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    <h2>TERMOS DE USO</h2>
+    <p class="modal-updated">Última atualização: maio de 2026</p>
+    <div class="modal-company-data">
+      <p><strong>APM TERAPIA LTDA</strong> | CNPJ: 48.310.404/0001-08<br>
+      R GAIVOTA, 615, APT 112 – MOEMA – SAO PAULO – SP – CEP: 04.522-031<br>
+      E-mail: ANDREAPMARON@GMAIL.COM | Tel: (11) 4118-3442</p>
+    </div>
+    <h3>1. Aceitação dos termos</h3>
+    <p>Ao acessar e utilizar este site, você concorda com os presentes Termos de Uso.</p>
+    <h3>2. Sobre a empresa</h3>
+    <p>Este site pertence à APM TERAPIA LTDA, empresa regularmente constituída, com CNPJ 48.310.404/0001-08, situação cadastral ATIVA perante a Receita Federal, atuante em atividades de práticas integrativas e complementares em saúde humana (CNAE 86.90-9-01) e treinamento em desenvolvimento profissional e gerencial (CNAE 85.99-6-04).</p>
+    <h3>3. Uso do site</h3>
+    <p>Este site tem finalidade informativa e comercial. É vedado:</p>
+    <ul><li>Utilizar o site para fins ilícitos ou que violem direitos de terceiros</li><li>Reproduzir conteúdo sem autorização prévia e por escrito</li><li>Submeter informações falsas no formulário de contato</li></ul>
+    <h3>4. Atendimento e agendamento</h3>
+    <p>As informações apresentadas são ilustrativas. Disponibilidade de sessões, valores e condições contratuais são confirmados após contato direto.</p>
+    <h3>5. Propriedade intelectual</h3>
+    <p>Todo o conteúdo deste site é de propriedade da APM TERAPIA LTDA e não pode ser reproduzido sem autorização.</p>
+    <h3>6. Responsabilidade</h3>
+    <p>As práticas oferecidas têm caráter complementar e não substituem acompanhamento médico tradicional. Para os serviços prestados, vale o Código Civil Brasileiro e o Código de Defesa do Consumidor.</p>
+    <h3>7. Foro</h3>
+    <p>Fica eleito o foro da Comarca de São Paulo – SP para dirimir controvérsias.</p>
+    <hr class="modal-divider">
+    <p style="font-size:0.82rem;color:var(--grey)">© 2026 APM TERAPIA LTDA – CNPJ 48.310.404/0001-08 – Todos os direitos reservados.</p>
+  </div>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Enviando...'; btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'block';
+      btn.textContent = '🌿 Enviar Mensagem'; btn.disabled = false;
+      e.target.reset();
+      setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+    }, 1200);
+  }
+
+  function openModal(id) {
+    event.preventDefault();
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = ''; });
+    }
+  });
+</script>
+</body>
+</html>
